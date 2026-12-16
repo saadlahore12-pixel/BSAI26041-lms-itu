@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITU Learn | Student-Developed LMS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-brand">
+      <div class="itu-badge">ITU</div>
+      <div>
+        <h1>ITU Learn</h1>
+        <span class="subtitle">Information Technology University • Student Project</span>
+      </div>
+    </div>
+
+    <nav id="nav-links" class="nav-links hidden">
+      <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+      <button class="nav-btn" data-view="courses">Courses</button>
+      <button class="nav-btn" data-view="assignments">Assignments</button>
+      <div class="user-pill">
+        <span id="nav-user-name">User</span>
+        <span id="nav-user-role" class="role-badge">student</span>
+      </div>
+      <button id="logout-btn" class="btn btn-outline">Logout</button>
+    </nav>
+  </header>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <main id="auth-view" class="container auth-container">
+    <div class="card auth-card">
+      <div class="auth-header">
+        <h2>Welcome to ITU Learn</h2>
+        <p>Sign in with your test credentials to access courses and assignments.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button id="tab-login" class="tab-btn active">Login</button>
+        <button id="tab-register" class="tab-btn">Register</button>
+      </div>
+
+      <form id="login-form" class="form-stack">
+        <label>Email Address
+          <input type="email" id="login-email" placeholder="student@itu.edu.pk" required />
+        </label>
+        <label>Password
+          <input type="password" id="login-password" placeholder="Enter password" required />
+        </label>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+
+      <form id="register-form" class="form-stack hidden">
+        <label>Full Name
+          <input type="text" id="reg-name" placeholder="Saad Ahmed Khan" required />
+        </label>
+        <label>Roll Number / ID
+          <input type="text" id="reg-roll" placeholder="BSAI26041" required />
+        </label>
+        <label>Email Address
+          <input type="email" id="reg-email" placeholder="bsai26041@itu.edu.pk" required />
+        </label>
+        <label>Password (min. 6 characters)
+          <input type="password" id="reg-password" minlength="6" placeholder="Create password" required />
+        </label>
+        <p class="helper-note">New accounts register as <strong>Student</strong> by default for security.</p>
+        <button type="submit" class="btn btn-primary">Create Account</button>
+      </form>
+    </div>
+  </main>
+
+  <main id="app-view" class="container hidden">
+    <section id="view-dashboard" class="view-section">
+      <div class="hero-banner">
+        <div>
+          <h2 id="welcome-heading">Welcome back!</h2>
+          <p>Fall 2026 Academic Portal • Department of Computer Science & AI</p>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <span id="stat-courses" class="stat-num">0</span>
+            <span class="stat-label">Active Courses</span>
+          </div>
+          <div class="stat-box">
+            <span id="stat-pending" class="stat-num">0</span>
+            <span class="stat-label">Pending Tasks</span>
+          </div>
+          <div class="stat-box">
+            <span id="stat-completed" class="stat-num">0</span>
+            <span class="stat-label">Completed</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-two">
+        <div class="card">
+          <div class="section-header">
+            <h3>Available Courses</h3>
+            <button class="link-btn" onclick="switchView('courses')">View All →</button>
+          </div>
+          <div id="dash-courses-list" class="item-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="section-header">
+            <h3>Upcoming Assignments</h3>
+            <button class="link-btn" onclick="switchView('assignments')">Manage →</button>
+          </div>
+          <div id="dash-assignments-list" class="item-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-courses" class="view-section hidden">
+      <div class="section-header">
+        <h2>ITU Courses</h2>
+        <button id="open-course-modal-btn" class="btn btn-primary instructor-only hidden">+ Add New Course</button>
+      </div>
+
+      <div id="add-course-card" class="card form-card hidden">
+        <h3>Add New ITU Course</h3>
+        <form id="add-course-form" class="form-grid">
+          <label>Course Code
+            <input type="text" id="course-code" placeholder="e.g., CS150" required />
+          </label>
+          <label>Course Name
+            <input type="text" id="course-name" placeholder="e.g., Applications of ICT & AI" required />
+          </label>
+          <label>Instructor Name
+            <input type="text" id="course-instructor" placeholder="e.g., Sarfraz Raza" required />
+          </label>
+          <label class="full-span">Course Description
+            <textarea id="course-desc" rows="2" placeholder="Brief overview of topics and learning outcomes..." required></textarea>
+          </label>
+          <div class="form-actions full-span">
+            <button type="submit" class="btn btn-primary">Save Course</button>
+            <button type="button" id="cancel-course-btn" class="btn btn-outline">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="courses-grid" class="cards-grid"></div>
+    </section>
+
+    <section id="view-course-details" class="view-section hidden">
+      <button class="btn btn-outline back-btn" onclick="switchView('courses')">← Back to Courses</button>
+      <div id="course-detail-header" class="card detail-banner"></div>
+
+      <div class="section-header" style="margin-top: 1.5rem;">
+        <h3>Course Assignments</h3>
+        <button id="open-assign-modal-btn" class="btn btn-primary instructor-only hidden">+ Create Assignment</button>
+      </div>
+
+      <div id="add-assignment-card" class="card form-card hidden">
+        <h3>Create Assignment for <span id="assign-target-course-name"></span></h3>
+        <form id="add-assignment-form" class="form-grid">
+          <label>Assignment Title
+            <input type="text" id="assign-title" placeholder="e.g., Lab 14: LMS Development" required />
+          </label>
+          <label>Deadline
+            <input type="date" id="assign-deadline" required />
+          </label>
+          <label class="full-span">Instructions / Description
+            <textarea id="assign-desc" rows="2" placeholder="Describe deliverables and submission guidelines..." required></textarea>
+          </label>
+          <div class="form-actions full-span">
+            <button type="submit" class="btn btn-primary">Publish Assignment</button>
+            <button type="button" id="cancel-assign-btn" class="btn btn-outline">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="course-assignments-list" class="item-list"></div>
+    </section>
+
+    <section id="view-assignments" class="view-section hidden">
+      <div class="section-header">
+        <h2>All Academic Assignments</h2>
+      </div>
+      <div id="all-assignments-list" class="item-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>ITU Learn • Student-Developed Prototype for CS150 (Fall 2026) • Not an official ITU system.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
